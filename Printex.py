@@ -1,10 +1,9 @@
-from flask import Flask, request
+from flask import Flask, request, Response
 from twilio.twiml.messaging_response import MessagingResponse
 import spacy
-import difflib
 import os
-from flask import Flask, request, Response  # 🛠️ Ajoute Response
 
+# ⚡ Chaje modèl spaCy (français)
 nlp = spacy.load("fr_core_news_sm")
 
 app = Flask(__name__)
@@ -92,8 +91,12 @@ def bot_webhook():
     resp.message(bot_reply)
     return Response(str(resp), mimetype="application/xml")
 
-# 🚀 Kouri app la
+# 🌐 Route pou health check (Render ap teste sa)
+@app.route("/", methods=["GET"])
+def home():
+    return "Bot is running ✅", 200
+
+# 🚀 Kouri app la lokalman
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 4000))
     app.run(host="0.0.0.0", port=port)
-
